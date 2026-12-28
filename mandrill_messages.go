@@ -83,10 +83,10 @@ func (a *MandrillAPI) MessageSearch(searchRequest SearchRequest) ([]SearchRespon
 		params["query"] = searchRequest.Query
 	}
 	if !searchRequest.DateFrom.IsZero() {
-		params["date_from"] = searchRequest.DateFrom
+		params["date_from"] = searchRequest.DateFrom.Format("2006-01-02")
 	}
 	if !searchRequest.DateTo.IsZero() {
-		params["date_to"] = searchRequest.DateTo
+		params["date_to"] = searchRequest.DateTo.Format("2006-01-02")
 	}
 	if len(searchRequest.Tags) > 0 {
 		params["tags"] = searchRequest.Tags
